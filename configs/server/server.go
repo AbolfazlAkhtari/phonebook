@@ -6,7 +6,7 @@ import (
 )
 
 type Config struct {
-	Port string `env:"SEVER_PORT"`
+	Port string `env:"SERVER_PORT"`
 }
 
 func LoadFromEnv() Config {

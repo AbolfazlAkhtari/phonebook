@@ -32,6 +32,6 @@ func main() {
 
 	server.NewController(database, e).InitRoutes()
 
-	fmt.Printf("App Served on port %v \n\n", config.Port)
-	e.Logger.Fatal(e.Start(":1323"))
+	addr := fmt.Sprintf(":%v", config.Port)
+	e.Logger.Fatal(e.Start(addr))
 }

@@ -6,7 +6,7 @@ CREATE TABLE contacts
     firstname  VARCHAR(50) NOT NULL,
     lastname   VARCHAR(50) NOT NULL,
     created_at TIMESTAMP   NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMP   NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP   NOT NULL DEFAULT NOW()
 );
 -- +goose StatementEnd
 
