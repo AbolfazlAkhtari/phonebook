@@ -14,9 +14,7 @@ type UpdatePhonebook struct {
 }
 
 type ListPhonebook struct {
-	Firstname string `json:"firstname" validate:"omitempty,max=50"`
-	Lastname  string `json:"lastname" validate:"omitempty,max=50"`
-	Phone     string `json:"phones" validate:"omitempty,max=20"`
+	Needle string `json:"needle" validate:"omitempty,max=50"`
 }
 
 type PhoneBookOutput struct {

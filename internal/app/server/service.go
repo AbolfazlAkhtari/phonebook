@@ -44,7 +44,7 @@ func (s Service) create(ctx context.Context, input StorePhonebook) (*PhoneBookOu
 }
 
 func (s Service) list(ctx context.Context, input ListPhonebook) ([]PhoneBookOutput, error) {
-	contacts, err := s.contactRepo.List(ctx, input)
+	contacts, err := s.contactRepo.List(ctx, input.Needle)
 	if err != nil {
 		return nil, err
 	}

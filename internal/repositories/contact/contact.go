@@ -3,7 +3,6 @@ package contact
 import (
 	"context"
 	"gorm.io/gorm"
-	"phonebook/internal/app/server"
 	"phonebook/internal/models"
 )
 
@@ -25,19 +24,15 @@ func (r Repository) Update(ctx context.Context, contact *models.Contact) error {
 	return r.db.WithContext(ctx).Model(&models.Contact{}).Updates(contact).Error
 }
 
-func (r Repository) List(ctx context.Context, input server.ListPhonebook) (contacts []models.Contact, err error) {
+func (r Repository) List(ctx context.Context, needle string) (contacts []models.Contact, err error) {
 	query := r.db.WithContext(ctx).Model(models.Contact{}).Preload("Phones")
 
-	if input.Firstname != "" {
-		query.Where("firstname = %?%", input.Firstname)
-	}
-
-	if input.Lastname != "" {
-		query.Where("lastname = %?%", input.Lastname)
-	}
-
-	if input.Phone != "" {
-		query.Where("phones.phone = %?%", input.Phone)
+	if needle != "" {
+		search := "%" + needle + "%"
+		query = query.Where(
+			"firstname ILIKE ? OR lastname ILIKE ? OR phones.phone ILIKE ?",
+			search, search, search,
+		)
 	}
 
 	result := query.Order("created_at desc").Find(&contacts)
