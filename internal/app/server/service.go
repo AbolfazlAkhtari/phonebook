@@ -28,16 +28,12 @@ func NewService(db *gorm.DB) Service {
 func (s Service) create(ctx context.Context, input StorePhonebook) (*PhoneBookOutput, error) {
 	contact := mapStorePhonebookToContact(input)
 
-	numbers, err := s.phoneRepo.FindByNumbers(ctx, input.Phones)
-	if err != nil {
-		return nil, err
+	notUniqueErr := s.checkNumberUniqueness(ctx, input.Phones, 0)
+	if notUniqueErr != nil {
+		return nil, notUniqueErr
 	}
 
-	if len(numbers) > 0 {
-		return nil, PhoneNumberExistsErr
-	}
-
-	err = s.contactRepo.Create(ctx, &contact)
+	err := s.contactRepo.Create(ctx, &contact)
 	if err != nil {
 		return nil, err
 	}
@@ -45,4 +41,35 @@ func (s Service) create(ctx context.Context, input StorePhonebook) (*PhoneBookOu
 	output := mapContactToPhonebookOutput([]models.Contact{contact})
 
 	return &output[0], nil
+}
+
+func (s Service) update(ctx context.Context, input UpdatePhonebook) (*PhoneBookOutput, error) {
+	contact := mapUpdatePhonebookToContact(input)
+
+	notUniqueErr := s.checkNumberUniqueness(ctx, input.Phones, contact.ID)
+	if notUniqueErr != nil {
+		return nil, notUniqueErr
+	}
+
+	err := s.contactRepo.Update(ctx, &contact)
+	if err != nil {
+		return nil, err
+	}
+
+	output := mapContactToPhonebookOutput([]models.Contact{contact})
+
+	return &output[0], nil
+}
+
+func (s Service) checkNumberUniqueness(ctx context.Context, phones []string, contactId int) error {
+	numbers, err := s.phoneRepo.FindByNumbers(ctx, phones, contactId)
+	if err != nil {
+		return err
+	}
+
+	if len(numbers) > 0 {
+		return PhoneNumberExistsErr
+	}
+
+	return nil
 }

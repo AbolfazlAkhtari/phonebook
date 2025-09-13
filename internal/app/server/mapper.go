@@ -20,6 +20,23 @@ func mapStorePhonebookToContact(input StorePhonebook) models.Contact {
 	}
 }
 
+func mapUpdatePhonebookToContact(input UpdatePhonebook) models.Contact {
+	var phones []models.Phone
+
+	for _, phoneInput := range input.Phones {
+		phones = append(phones, models.Phone{
+			Phone: phoneInput,
+		})
+	}
+
+	return models.Contact{
+		ID:        input.ContactID,
+		Firstname: input.Firstname,
+		Lastname:  input.Lastname,
+		Phones:    phones,
+	}
+}
+
 func mapContactToPhonebookOutput(contacts []models.Contact) (output []PhoneBookOutput) {
 	for _, contact := range contacts {
 		var phones []string

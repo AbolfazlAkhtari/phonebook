@@ -28,7 +28,7 @@ func (c Controller) InitRoutes() {
 
 	g.POST("/", c.create)
 	g.GET("/", c.list)
-	g.DELETE("/:id", c.destroy)
+	g.PUT("/", c.update)
 }
 
 func (c Controller) create(e echo.Context) error {
@@ -46,9 +46,11 @@ func (c Controller) create(e echo.Context) error {
 		}
 
 		httpres.SendResponse(e.Response(), status, nil, &msg)
+		return nil
 	}
 
-	return e.JSON(http.StatusCreated, phonebook)
+	httpres.SendResponse(e.Response(), http.StatusOK, phonebook, nil)
+	return nil
 }
 
 func (c Controller) list(e echo.Context) error {
@@ -56,6 +58,19 @@ func (c Controller) list(e echo.Context) error {
 
 }
 
-func (c Controller) destroy(e echo.Context) error {
-	return e.NoContent(http.StatusNoContent)
+func (c Controller) update(e echo.Context) error {
+	input := httpreq.ParseAndValidateInput[UpdatePhonebook](e.Response(), e.Request())
+	if input == nil {
+		return nil
+	}
+
+	phonebook, err := c.service.update(e.Request().Context(), *input)
+	if err != nil {
+		msg := err.Error()
+		httpres.SendResponse(e.Response(), http.StatusBadRequest, nil, &msg)
+		return nil
+	}
+
+	httpres.SendResponse(e.Response(), http.StatusOK, phonebook, nil)
+	return nil
 }

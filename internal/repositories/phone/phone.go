@@ -16,9 +16,11 @@ func NewRepository(db *gorm.DB) Repository {
 	}
 }
 
-func (r Repository) FindByNumbers(ctx context.Context, number []string) (phones []models.Phone, err error) {
+func (r Repository) FindByNumbers(ctx context.Context, number []string, excludeContactID int) (phones []models.Phone, err error) {
 	query := r.db.WithContext(ctx).Model(models.Phone{})
 	query.Where("phone in (?)", number)
+
+	query.Where("contact_id != ?", excludeContactID)
 
 	result := query.Find(&phones)
 

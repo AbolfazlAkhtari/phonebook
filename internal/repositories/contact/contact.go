@@ -20,8 +20,8 @@ func (r Repository) Create(ctx context.Context, contact *models.Contact) error {
 	return r.db.WithContext(ctx).Create(contact).Error
 }
 
-func (r Repository) Update(ctx context.Context, id int, contact models.Contact) error {
-	return r.db.WithContext(ctx).Model(&models.Contact{}).Where("id = ?", id).Updates(contact).Error
+func (r Repository) Update(ctx context.Context, contact *models.Contact) error {
+	return r.db.WithContext(ctx).Model(&models.Contact{}).Updates(contact).Error
 }
 
 func (r Repository) PaginatedList(ctx context.Context) (contacts []models.Contact, err error) {
