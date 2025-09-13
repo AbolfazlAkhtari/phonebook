@@ -5,7 +5,7 @@ pbserver-run:
 	@bash scripts/server/run.sh
 
 pbclient-run:
-	@bash scripts/client/run.sh
+	@bash scripts/client/run.sh $(ARGS)
 
 pbserver-build:
 	@bash scripts/server/build.sh
