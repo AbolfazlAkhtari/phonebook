@@ -7,14 +7,16 @@ import (
 )
 
 type Controller struct {
-	db     *gorm.DB
-	router *echo.Echo
+	db      *gorm.DB
+	service Service
+	router  *echo.Echo
 }
 
 func NewController(db *gorm.DB, router *echo.Echo) Controller {
 	return Controller{
-		db:     db,
-		router: router,
+		db:      db,
+		service: NewService(db),
+		router:  router,
 	}
 }
 
