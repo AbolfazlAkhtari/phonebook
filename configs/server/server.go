@@ -12,7 +12,7 @@ type Config struct {
 func LoadFromEnv() Config {
 	cfg := Config{}
 	if err := env.Parse(&cfg); err != nil {
-		log.Fatal("Error parsing weather config:", err)
+		log.Fatal("Error parsing server config:", err)
 	}
 
 	return cfg

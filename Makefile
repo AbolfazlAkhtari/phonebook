@@ -1,5 +1,3 @@
-.PHONY: weather-setup weather-run weather-build
-
 phonebook-setup:
 	@bash scripts/setup.sh
 

@@ -1,13 +1,10 @@
-# Weather App
+# Phonebook App
 This project contains a Go-based application with Dockerized infrastructure.
 
 
 ## Prerequisites
 1. Copy .env.example and make .env : `cp .env.example .env`
 2. Docker & Docker Compose
-
-## Available Commands
-We use a `Makefile` to simplify common tasks. The scripts are located under `scripts/`.
 
 ## Step-by-Step Guide to Run the app
 ### 1. Setup Infrastructure
