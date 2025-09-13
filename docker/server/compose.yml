@@ -1,0 +1,23 @@
+name: server
+
+services:
+  server:
+    build:
+      context: ../../
+      dockerfile: docker/server/Dockerfile
+    networks:
+      - phonebook_network
+    container_name: server
+    hostname: server
+    restart: always
+    volumes:
+      - ../../:/app
+    ports:
+      - "${SERVER_PORT}:8000"
+    env_file:
+      - ../../.env
+
+networks:
+  phonebook_network:
+    name: server_network
+    external: true
