@@ -13,6 +13,12 @@ type UpdatePhonebook struct {
 	Phones    []string `json:"phones" validate:"required,max=20"`
 }
 
+type ListPhonebook struct {
+	Firstname string `json:"firstname" validate:"omitempty,max=50"`
+	Lastname  string `json:"lastname" validate:"omitempty,max=50"`
+	Phone     string `json:"phones" validate:"omitempty,max=20"`
+}
+
 type PhoneBookOutput struct {
 	Firstname string   `json:"firstname"`
 	Lastname  string   `json:"lastname"`

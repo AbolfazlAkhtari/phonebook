@@ -54,8 +54,20 @@ func (c Controller) create(e echo.Context) error {
 }
 
 func (c Controller) list(e echo.Context) error {
-	return e.JSON(http.StatusOK, nil)
+	input := httpreq.ParseAndValidateInput[ListPhonebook](e.Response(), e.Request())
+	if input == nil {
+		return nil
+	}
 
+	phonebooks, err := c.service.list(e.Request().Context(), *input)
+	if err != nil {
+		msg := err.Error()
+		httpres.SendResponse(e.Response(), http.StatusBadRequest, nil, &msg)
+		return nil
+	}
+
+	httpres.SendResponse(e.Response(), http.StatusOK, phonebooks, nil)
+	return nil
 }
 
 func (c Controller) update(e echo.Context) error {

@@ -43,6 +43,17 @@ func (s Service) create(ctx context.Context, input StorePhonebook) (*PhoneBookOu
 	return &output[0], nil
 }
 
+func (s Service) list(ctx context.Context, input ListPhonebook) ([]PhoneBookOutput, error) {
+	contacts, err := s.contactRepo.List(ctx, input)
+	if err != nil {
+		return nil, err
+	}
+
+	output := mapContactToPhonebookOutput(contacts)
+
+	return output, nil
+}
+
 func (s Service) update(ctx context.Context, input UpdatePhonebook) (*PhoneBookOutput, error) {
 	contact := mapUpdatePhonebookToContact(input)
 
