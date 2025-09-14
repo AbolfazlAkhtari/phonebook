@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"phonebook/pkg/exception"
 	"phonebook/pkg/httpres"
-	"phonebook/pkg/validation"
+	"phonebook/pkg/validator"
 )
 
 func ParseAndValidateInput[T any](w http.ResponseWriter, r *http.Request) (input *T) {
@@ -45,10 +45,10 @@ func parse(w http.ResponseWriter, r *http.Request, input any) error {
 }
 
 func validate(w http.ResponseWriter, input any) (err error) {
-	validationErrors := validation.ValidateData(input)
-	if validationErrors != nil {
-		httpres.SendResponse(w, http.StatusUnprocessableEntity, validationErrors, nil)
-		return errors.New("validation_failed")
+	validatorErrors := validator.ValidateData(input)
+	if validatorErrors != nil {
+		httpres.SendResponse(w, http.StatusUnprocessableEntity, validatorErrors, nil)
+		return errors.New("validator_failed")
 	}
 
 	return nil

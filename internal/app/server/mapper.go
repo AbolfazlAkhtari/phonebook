@@ -2,9 +2,10 @@ package server
 
 import (
 	"phonebook/internal/models"
+	"phonebook/internal/pkg/phonebook"
 )
 
-func mapStorePhonebookToContact(input StorePhonebook) models.Contact {
+func mapStorePhonebookToContact(input phonebook.StorePhonebook) models.Contact {
 	var phones []models.Phone
 
 	for _, phoneInput := range input.Phones {
@@ -20,7 +21,7 @@ func mapStorePhonebookToContact(input StorePhonebook) models.Contact {
 	}
 }
 
-func mapUpdatePhonebookToContact(input UpdatePhonebook) models.Contact {
+func mapUpdatePhonebookToContact(input phonebook.UpdatePhonebook) models.Contact {
 	var phones []models.Phone
 
 	for _, phoneInput := range input.Phones {
@@ -37,7 +38,7 @@ func mapUpdatePhonebookToContact(input UpdatePhonebook) models.Contact {
 	}
 }
 
-func mapContactToPhonebookOutput(contacts []models.Contact) (output []PhoneBookOutput) {
+func mapContactToPhonebookOutput(contacts []models.Contact) (output []phonebook.PhoneBookOutput) {
 	for _, contact := range contacts {
 		var phones []string
 
@@ -45,7 +46,8 @@ func mapContactToPhonebookOutput(contacts []models.Contact) (output []PhoneBookO
 			phones = append(phones, phone.Phone)
 		}
 
-		output = append(output, PhoneBookOutput{
+		output = append(output, phonebook.PhoneBookOutput{
+			ID:        contact.ID,
 			Firstname: contact.Firstname,
 			Lastname:  contact.Lastname,
 			Phones:    phones,

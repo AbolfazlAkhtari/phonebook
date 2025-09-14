@@ -5,8 +5,10 @@ import (
 	"github.com/labstack/echo/v4"
 	"gorm.io/gorm"
 	"net/http"
+	"phonebook/internal/pkg/phonebook"
 	"phonebook/pkg/httpreq"
 	"phonebook/pkg/httpres"
+	"strconv"
 )
 
 type Controller struct {
@@ -26,18 +28,19 @@ func NewController(db *gorm.DB, router *echo.Echo) Controller {
 func (c Controller) InitRoutes() {
 	g := c.router.Group("/phonebook")
 
-	g.POST("/", c.create)
-	g.GET("/", c.list)
-	g.PUT("/", c.update)
+	g.POST("", c.create)
+	g.GET("", c.list)
+	g.GET("/:id", c.show)
+	g.PUT("", c.update)
 }
 
 func (c Controller) create(e echo.Context) error {
-	input := httpreq.ParseAndValidateInput[StorePhonebook](e.Response(), e.Request())
+	input := httpreq.ParseAndValidateInput[phonebook.StorePhonebook](e.Response(), e.Request())
 	if input == nil {
 		return nil
 	}
 
-	phonebook, err := c.service.create(e.Request().Context(), *input)
+	contact, err := c.service.create(e.Request().Context(), *input)
 	if err != nil {
 		msg := err.Error()
 		status := http.StatusBadRequest
@@ -49,17 +52,16 @@ func (c Controller) create(e echo.Context) error {
 		return nil
 	}
 
-	httpres.SendResponse(e.Response(), http.StatusOK, phonebook, nil)
+	httpres.SendResponse(e.Response(), http.StatusCreated, contact, nil)
 	return nil
 }
 
 func (c Controller) list(e echo.Context) error {
-	input := httpreq.ParseAndValidateInput[ListPhonebook](e.Response(), e.Request())
-	if input == nil {
-		return nil
-	}
+	needle := e.Request().URL.Query().Get("needle")
 
-	phonebooks, err := c.service.list(e.Request().Context(), *input)
+	input := phonebook.ListPhonebook{Needle: needle}
+
+	phonebooks, err := c.service.list(e.Request().Context(), input)
 	if err != nil {
 		msg := err.Error()
 		httpres.SendResponse(e.Response(), http.StatusBadRequest, nil, &msg)
@@ -70,19 +72,39 @@ func (c Controller) list(e echo.Context) error {
 	return nil
 }
 
-func (c Controller) update(e echo.Context) error {
-	input := httpreq.ParseAndValidateInput[UpdatePhonebook](e.Response(), e.Request())
-	if input == nil {
-		return nil
-	}
-
-	phonebook, err := c.service.update(e.Request().Context(), *input)
+func (c Controller) show(e echo.Context) error {
+	id := e.Param("id")
+	intID, err := strconv.Atoi(id)
 	if err != nil {
 		msg := err.Error()
 		httpres.SendResponse(e.Response(), http.StatusBadRequest, nil, &msg)
 		return nil
 	}
 
-	httpres.SendResponse(e.Response(), http.StatusOK, phonebook, nil)
+	contact, err := c.service.show(e.Request().Context(), intID)
+	if err != nil {
+		msg := err.Error()
+		httpres.SendResponse(e.Response(), http.StatusBadRequest, nil, &msg)
+		return nil
+	}
+
+	httpres.SendResponse(e.Response(), http.StatusOK, contact, nil)
+	return nil
+}
+
+func (c Controller) update(e echo.Context) error {
+	input := httpreq.ParseAndValidateInput[phonebook.UpdatePhonebook](e.Response(), e.Request())
+	if input == nil {
+		return nil
+	}
+
+	contact, err := c.service.update(e.Request().Context(), *input)
+	if err != nil {
+		msg := err.Error()
+		httpres.SendResponse(e.Response(), http.StatusBadRequest, nil, &msg)
+		return nil
+	}
+
+	httpres.SendResponse(e.Response(), http.StatusOK, contact, nil)
 	return nil
 }
