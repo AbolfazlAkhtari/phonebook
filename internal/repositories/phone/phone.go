@@ -2,8 +2,9 @@ package phone
 
 import (
 	"context"
-	"gorm.io/gorm"
 	"phonebook/internal/models"
+
+	"gorm.io/gorm"
 )
 
 func FindByNumbers(ctx context.Context, db *gorm.DB, number []string, excludeContactID int) (phones []models.Phone, err error) {

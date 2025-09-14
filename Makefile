@@ -7,10 +7,13 @@ pbserver-run:
 pbclient-run:
 	@bash scripts/client/run.sh $(ARGS)
 
+pbclient:
+	@bash scripts/client/run-build.sh $(ARGS)
+
 pbserver-build:
 	@bash scripts/server/build.sh
 
-pbclient-docs:
+pbclient-build:
 	@bash scripts/client/build.sh
 
 migrate-create:

@@ -2,9 +2,11 @@ package contact
 
 import (
 	"context"
+	"phonebook/internal/models"
+	"strings"
+
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"phonebook/internal/models"
 )
 
 func FindAndLock(ctx context.Context, db *gorm.DB, contact *models.Contact) error {
@@ -16,24 +18,26 @@ func Create(ctx context.Context, db *gorm.DB, contact *models.Contact) error {
 }
 
 func Update(ctx context.Context, db *gorm.DB, contact *models.Contact) error {
-	return db.WithContext(ctx).Where("id = ?", contact.ID).Model(&models.Contact{}).Updates(contact).Error
+	return db.WithContext(ctx).Where("id = ?", contact.ID).Model(&models.Contact{}).Select("*").Updates(contact).Error
 }
 
 func List(ctx context.Context, db *gorm.DB, needle string) (contacts []models.Contact, err error) {
 	query := db.WithContext(ctx).Model(models.Contact{}).Preload("Phones")
 
 	if needle != "" {
-		search := "%" + needle + "%"
+		// Trim whitespace from search term
+		needle = strings.TrimSpace(needle)
+		searchNeedle := "%" + needle + "%"
 
 		query = query.Where(`
-			contacts.firstname ILIKE ? OR 
-			contacts.lastname ILIKE ? OR 
+			LOWER(contacts.firstname) LIKE LOWER(?) OR 
+			LOWER(contacts.lastname) LIKE LOWER(?) OR 
 			EXISTS (
 				SELECT 1 FROM phones 
 				WHERE phones.contact_id = contacts.id 
-				AND phones.phone ILIKE ?
+				AND phones.phone LIKE ?
 			)`,
-			search, search, search,
+			searchNeedle, searchNeedle, searchNeedle,
 		)
 	}
 

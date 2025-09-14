@@ -25,5 +25,5 @@ make phonebook-setup
     ```
 
 Now the phonebook can be interacted with using :
-`make pbclient-run ARGS="http://127.0.0.1:1234"` -> replace 1234 with value of `SERVER_PORT` in `.env`
+`make pbclient ARGS="http://127.0.0.1:1234"` -> replace 1234 with value of `SERVER_PORT` in `.env`
 
