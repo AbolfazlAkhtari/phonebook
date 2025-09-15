@@ -26,6 +26,7 @@ func SendResponse(w http.ResponseWriter, statusCode int, data any, customMessage
 		Data:    data,
 	}
 
+	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(template.Code)
 
 	response, marshalError := json.Marshal(template)

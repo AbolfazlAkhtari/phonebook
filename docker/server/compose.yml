@@ -1,4 +1,4 @@
-name: server
+name: phonebook
 
 services:
   server:
@@ -19,5 +19,5 @@ services:
 
 networks:
   phonebook_network:
-    name: server_network
+    name: phonebook_network
     external: true

@@ -11,11 +11,15 @@ func ValidateData(input any) map[string]string {
 	allErrors := make(map[string]string)
 
 	if validationError != nil {
-		for _, err := range validationError.(validator.ValidationErrors) {
-			allErrors[err.Field()] = err.Error()
+		// Check if it's a ValidationErrors type
+		if validationErrors, ok := validationError.(validator.ValidationErrors); ok {
+			for _, err := range validationErrors {
+				allErrors[err.Field()] = err.Error()
+			}
+			return allErrors
 		}
-
-		return allErrors
+		// For other types of validation errors (like InvalidValidationError for nil input)
+		// we return nil since there's nothing to validate
 	}
 
 	return nil

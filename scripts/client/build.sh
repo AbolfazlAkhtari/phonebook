@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 
 export $(grep -v '^#' .env | xargs)
-./builds/client
+go build -o builds/client cmd/client/main.go
